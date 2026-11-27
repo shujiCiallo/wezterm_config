@@ -1,7 +1,7 @@
 local wezterm = require('wezterm')
 local platform = require('utils.platform')
 
-local size = platform.is_mac and 16 or 18
+local size = platform.is_mac and 14 or 16
 local font = {
 	name = 'Maple Mono Normal NF CN',
 	size = size,

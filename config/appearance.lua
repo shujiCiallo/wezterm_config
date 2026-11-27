@@ -4,7 +4,7 @@ local platform = require('utils.platform')
 local colors = require('colors.custom')
 
 return {
-	enable_wayland = false,
+	enable_wayland = true,
 
 	max_fps = platform.is_mac and 60 or 120,
 	front_end = 'OpenGL', ---@type 'WebGpu' | 'OpenGL' | 'Software'
