@@ -54,6 +54,19 @@ ALT + CTRL + l	焦点切换到右侧窗格
 ALT + CTRL + k	焦点切换到上方窗格
 ALT + CTRL + j	焦点切换到下方窗格
 ALT + CTRL + p	打开窗格选择菜单 (可按键进行交换或跳转)
+
+> ⚠️ **关于 Ctrl + h/j/k/l 与 Neovim（重要）**
+>
+> `config/nvim-mode.lua` 中 `M.enable_smart_splits = false`，WezTerm **默认不接管** `Ctrl+h/j/k/l`。
+> 原因：WezTerm 一旦接管，会先于终端内程序拦截这些键；从 yazi 等 TUI 文件管理器启动 nvim 时，
+> WezTerm 判断「当前窗格是否为 nvim」经常失败，导致 `<C-h>` 被当成切换 pane 吃掉，nvim 完全收不到。
+> 关闭后，nvim 内的 `<C-h/j/k/l>` 切分屏、`Alt+h/j/k/l` 调分屏大小均正常，
+> shell 里的 `Ctrl+l` 清屏、`Ctrl+h` 退格也不再被抢。
+>
+> **WezTerm 切 pane 的替代方式**：
+> - `LEADER (ALT + CTRL + 空格) + v` 进入 Vim 风格键层，`h/j/k/l` 切 pane、`Shift+H/J/K/L` 调大小（见下文）。
+> - 若确实想让 WezTerm 重新接管 `Ctrl+h/j/k/l`，把 `config/nvim-mode.lua` 里的
+>   `M.enable_smart_splits` 改回 `true` 并重载配置；代价是从 yazi→nvim 时 `<C-h>` 可能再次失效。
 ALT + u	向上滚动 5 行
 ALT + d	向下滚动 5 行
 PageUp / PageDown	向上/向下翻页滚动

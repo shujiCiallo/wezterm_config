@@ -27,7 +27,11 @@ M.try_plugin = true
 -- ⚠ 是否让 WezTerm 接管 Ctrl / Alt + h/j/k/l。
 -- 默认 false：不拦截这些键，按键原样送进终端，nvim 的 <C-h> 能正常切到 NvimTree。
 -- 改成 true 才会启用 smart-splits（需要 nvim 端正确写入 IS_NVIM 用户变量）。
-M.enable_smart_splits = true
+-- 实测坑（2026-11-28）：设为 true 时 WezTerm 会在按键进入终端前拦截 Ctrl+h；
+-- 从 yazi 用 $EDITOR 启动 nvim 时 is_vim() 的 IS_NVIM 变量/进程名判断经常失败，
+-- Ctrl+h 被当成切换 pane 吞掉，nvim 的 <C-h> 映射完全收不到（而 <C-w>h 正常）。
+-- 因此默认 false；WezTerm 切 pane 请用 LEADER(ALT+CTRL+空格)+v 键层的 hjkl。
+M.enable_smart_splits = false
 
 -- Ctrl + h/j/k/l 移动焦点。
 -- 注意：会抢占 shell 的 Ctrl+L(清屏)/Ctrl+K(删到行尾)/Ctrl+J/Ctrl+H(退格)，
